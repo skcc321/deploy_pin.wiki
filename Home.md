@@ -1,22 +1,24 @@
-# Welcome to the DeployPin Wiki
+# DeployPin Wiki
 
-`deploy_pin` is a Ruby library designed to streamline task management during the deployment process. Deployments often require executing specific commands or tasks either before or after the main deployment, and `deploy_pin` helps you do just that—without blocking the main thread.
+DeployPin runs one-off and recurring tasks around your deployments (data backfills, cache warm-ups, cleanups) in a defined order, once per task, with database timeouts and resumable progress. Tasks are plain Ruby files in your repository, and DeployPin remembers which ones have already run.
 
-While traditional migrations handle many operations, there are often tasks that don't fit neatly into migration workflows. `deploy_pin` gives you the flexibility to execute tasks before, after, or independently of migrations, ensuring that your deployment runs smoothly and efficiently.
+The [README](https://github.com/skcc321/deploy_pin#readme) is the main documentation and is kept up to date with each release. This wiki holds upgrade guides.
 
-## Key Features
+## Documentation
 
-- **Pre/Post Deployment Task Management**: Execute tasks before, after, or separately from migrations.
-- **Non-Blocking Execution**: Run critical deployment tasks without blocking the main thread.
-- **Task Pinning**: Ensure tasks are executed only once to avoid duplicate executions.
-- **Seamless Integration**: Easily incorporate `deploy_pin` into your Rails app's deployment workflow.
+- [Requirements](https://github.com/skcc321/deploy_pin#requirements): Ruby ≥ 3.1; Rails ≥ 7.2 (optional), or ActiveSupport ≥ 7.2 without Rails
+- [Installation](https://github.com/skcc321/deploy_pin#installation), with Rails or [without Rails](https://github.com/skcc321/deploy_pin#without-rails)
+- [Quick start](https://github.com/skcc321/deploy_pin#quick-start)
+- [How it works](https://github.com/skcc321/deploy_pin#how-it-works): task files, groups and ordering, selecting tasks
+- [Commands](https://github.com/skcc321/deploy_pin#commands)
+- [Hooking into your deploy](https://github.com/skcc321/deploy_pin#hooking-into-your-deploy): Heroku, Capistrano, Kamal
+- [Features in depth](https://github.com/skcc321/deploy_pin#features-in-depth): statement timeouts, parallel, resumable and recurring tasks, deployment state, storage, testing tasks
+- [Configuration reference](https://github.com/skcc321/deploy_pin#configuration-reference)
+- [API docs](https://rubydoc.info/gems/deploy_pin) and [CHANGELOG](https://github.com/skcc321/deploy_pin/blob/master/CHANGELOG.md)
 
-## Getting Started
+## Upgrade guides
 
-- [Installation Guide](https://github.com/skcc321/deploy_pin?tab=readme-ov-file#installation)
-- [Basic Usage](https://github.com/skcc321/deploy_pin?tab=readme-ov-file#usage)
+- [Upgrading to 2.0](https://github.com/skcc321/deploy_pin/wiki/Upgrading-to-2.0): from 1.x. Requires Rails or ActiveSupport 7.2+.
+- [Upgrading from versions before 1.7](https://github.com/skcc321/deploy_pin/wiki/upgrade-from---1.6-to-1.7-guide): adds the columns for resumable tasks to the `deploy_pins` table.
 
-## Upgrade Guides
-
-- [Upgrading from `deploy_pin` < 1.7](https://github.com/skcc321/deploy_pin/wiki/upgrade-from---1.7-to-1.7-guide)  
-  Learn how to upgrade from older versions of `deploy_pin` and make sure your setup is compatible with the latest gem features.
+If you are on a version before 1.7, follow the 1.7 guide first, then the 2.0 guide.

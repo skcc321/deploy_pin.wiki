@@ -1,29 +1,29 @@
 ### Upgrading from `deploy_pin` < 1.7
 
-If you're using a version of `deploy_pin` older than 1.7, follow these steps to upgrade:
+Version 1.7 added resumable tasks, which store progress in new columns of the `deploy_pins` table. If your `deploy_pins` table was created by a version older than 1.7, add those columns before running any tasks:
 
-1. **Generate the Upgrade Migration:**
-
-   To ensure compatibility with version 1.7 or higher, you need to generate a migration file that updates your database. Run the following command:
+1. **Generate the upgrade migration:**
 
    ```bash
    rails g deploy_pin:upgrade
    ```
 
-   This command creates a migration file that modifies the `deploy_pins` table to be compatible with the new version.
+   Without Rails (deploy_pin 2.0+), use `bundle exec deploy_pin upgrade` instead.
 
-2. **Apply the Migration:**
+   The migration adds the columns for resumable tasks and marks the existing records done, so tasks that already ran are not run again.
 
-   Before running any deployment tasks, it is essential to apply the migration. Failing to do so may result in historical tasks being executed again, which could cause unintended consequences.
-
-   Run the migration with the following command:
+2. **Apply the migration** before running any deployment tasks:
 
    ```bash
    rails db:migrate
    ```
 
----
+   If you skip this step, tasks that already ran may run again.
 
-Following these steps will ensure a smooth transition to `deploy_pin` version 1.7 and higher, while maintaining the integrity of your historical deployment tasks.
+### Notes
 
----
+- The migration cannot be rolled back. It raises `ActiveRecord::IrreversibleMigration`, because a rollback would remove the columns and the task state stored in them.
+- Since 2.0.1, the migration changes nothing on a table created by 1.7 or later: it only marks records done when it adds `completed_at` to a pre-1.7 table. On earlier versions, run it only on pre-1.7 tables.
+- Mongoid storage (1.9+) has no `deploy_pins` table and doesn't need this migration.
+
+After this, see [Upgrading to 2.0](https://github.com/skcc321/deploy_pin/wiki/Upgrading-to-2.0) if you are moving to 2.x.
